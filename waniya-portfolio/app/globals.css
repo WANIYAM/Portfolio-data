@@ -1,0 +1,253 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ca-surface: #fbf8f3;
+  --ca-ink: #191510;
+  --ca-chrome: #ece7dd;
+  --ca-tick: rgba(25, 21, 16, 0.14);
+  --ca-yellow: #ffd426;
+  --ca-yellow-soft: #fff099;
+  --ca-magenta: #ff4d8d;
+  --ca-orange: #ff6b2b;
+  --ca-mint: #9cf0c4;
+  --ca-blue: #2e6bff;
+  --ca-green: #22c55e;
+  --ca-cyan: #7be8e1;
+  --ca-pink-soft: #fbcfe8;
+  --ca-purple: #d8c8ff;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  background-color: var(--ca-surface);
+  color: var(--ca-ink);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+main,
+header,
+footer {
+  position: relative;
+  width: 100%;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--ca-yellow);
+  color: var(--ca-ink);
+}
+
+.project-tab-offset {
+  margin-left: 0;
+}
+
+@media (min-width: 1024px) {
+  .project-tab-offset {
+    margin-left: var(--project-tab-offset);
+  }
+}
+
+.ca-display {
+  font-family: var(--font-handjet), monospace;
+  font-weight: 700;
+}
+
+.ca-hand {
+  font-family: var(--font-hand), cursive;
+}
+
+.ca-mono {
+  font-family: var(--font-dm-mono), monospace;
+}
+
+.ca-grid {
+  background-color: var(--ca-surface);
+  background-image:
+    linear-gradient(to right, rgba(25, 21, 16, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 21, 16, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.ca-grain {
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.ca-doodle-box {
+  border-radius: 3px 8px 4px 7px / 6px 3px 8px 4px;
+}
+
+@keyframes caSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ca-spin-slow {
+  animation: caSpinSlow 14s linear infinite;
+}
+
+@keyframes caBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+.ca-blink {
+  transform-origin: center 89px;
+  animation: caBlink 4.2s ease-in-out infinite;
+}
+
+@keyframes caEmojiSwapA {
+  0%, 45% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  50%, 95% {
+    opacity: 0;
+    transform: scale(0.7) rotate(-12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes caEmojiSwapB {
+  0%, 45% {
+    opacity: 0;
+    transform: scale(0.7) rotate(12deg);
+  }
+  50%, 95% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.7) rotate(12deg);
+  }
+}
+
+.ca-emoji-a {
+  animation: caEmojiSwapA 3.2s ease-in-out infinite;
+}
+
+.ca-emoji-b {
+  animation: caEmojiSwapB 3.2s ease-in-out infinite;
+}
+
+@keyframes splashChar {
+  0% {
+    opacity: 0;
+    transform: translateY(0.35em) scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splashB1 {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(8px);
+  }
+  8%, 40% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  48%, 100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(-10px);
+  }
+}
+
+@keyframes splashB2 {
+  0%, 44% {
+    opacity: 0;
+    transform: scale(0.85) translateY(8px);
+  }
+  52%, 88% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95) translateY(-8px);
+  }
+}
+
+@keyframes splashOverlayFade {
+  0%, 84% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.ca-splash {
+  animation: splashOverlayFade 2.35s ease forwards;
+}
+
+.ca-splash-b1 {
+  opacity: 0;
+  animation: splashB1 2.2s ease forwards;
+}
+
+.ca-splash-b2 {
+  opacity: 0;
+  animation: splashB2 2.2s ease forwards;
+}
+
+.ca-splash-char {
+  opacity: 0;
+  animation: splashChar 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ca-lined {
+  background-color: var(--ca-surface);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(25, 21, 16, 0.085) 1px,
+    transparent 1px
+  );
+  background-size: 100% 34px;
+}
+
+.ca-sketch-box {
+  position: relative;
+  border-radius: 6px 12px 8px 10px / 10px 6px 12px 8px;
+}
+
+.ca-sketch-box::before {
+  content: "";
+  position: absolute;
+  inset: -4px 4px 4px -3px;
+  border: 1.5px solid currentColor;
+  border-radius: 10px 4px 12px 6px / 5px 10px 4px 12px;
+  opacity: 0.45;
+  pointer-events: none;
+}
