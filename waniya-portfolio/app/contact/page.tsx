@@ -5,12 +5,18 @@ import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { Reveal, SplitChars } from "@/components/Reveal";
 import Polaroid from "@/components/Polaroid";
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 export default function ContactPage() {
   const [step, setStep] = useState<1 | 2>(1);
   const [message, setMessage] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   function handleNext() {
@@ -22,14 +28,54 @@ export default function ContactPage() {
     setStep(2);
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (loading) return;
     if (!name.trim() || !email.trim()) {
       setError("Please enter both your name and email.");
       return;
     }
+
     setError("");
-    setSubmitted(true);
+    setLoading(true);
+
+    try {
+      let response: Response;
+      try {
+        response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, message, website }),
+        });
+      } catch {
+        setError("Network error. Please check your connection and try again.");
+        return;
+      }
+
+      let result: unknown;
+      try {
+        result = await response.json();
+      } catch {
+        setError("Unable to read the server response. Please try again.");
+        return;
+      }
+
+      if (!response.ok) {
+        const responseError =
+          isRecord(result) && typeof result.error === "string" ? result.error : "";
+        setError(responseError || "Something went wrong. Please try again.");
+        return;
+      }
+
+      if (!isRecord(result) || result.ok !== true) {
+        setError("Something went wrong. Please try again.");
+        return;
+      }
+
+      setSubmitted(true);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -37,6 +83,7 @@ export default function ContactPage() {
       {/* Desktop Floating Polaroids */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block">
         <Reveal
+          spring
           className="absolute left-[9%] top-[14%] w-60 xl:w-72"
           initialStyle={{ opacity: 0, transform: "translateY(-28px) rotate(-14.4deg)" }}
         >
@@ -46,6 +93,8 @@ export default function ContactPage() {
         </Reveal>
 
         <Reveal
+          spring
+          delay={0.1}
           className="absolute right-[9%] top-[18%] w-60 xl:w-72"
           initialStyle={{ opacity: 0, transform: "translateY(-28px) rotate(16.2deg)" }}
         >
@@ -77,12 +126,12 @@ export default function ContactPage() {
 
         {/* Tilted CONNECT Banner with Blue Corner Handles */}
         <div className="mt-3 -rotate-2">
-          <div className="relative border-[3px] border-[var(--ca-ink)] px-6 py-1.5 sm:px-10">
+          <div className="relative border-[3px] border-[var(--ca-ink)] px-5 py-1.5 sm:px-10">
             <span className="absolute -left-2 -top-2 h-4 w-4 bg-[var(--ca-blue)]" />
             <span className="absolute -right-2 -top-2 h-4 w-4 bg-[var(--ca-blue)]" />
             <span className="absolute -bottom-2 -left-2 h-4 w-4 bg-[var(--ca-blue)]" />
             <span className="absolute -bottom-2 -right-2 h-4 w-4 bg-[var(--ca-blue)]" />
-            <span className="ca-display inline-block text-6xl uppercase leading-none tracking-tight text-[var(--ca-ink)] sm:text-8xl lg:text-9xl">
+            <span className="ca-display inline-block text-5xl uppercase leading-none tracking-tight text-[var(--ca-ink)] sm:text-8xl lg:text-9xl">
               <SplitChars text={PORTFOLIO_DATA.contact.banner} translateY="0.5em" />
             </span>
           </div>
@@ -93,7 +142,7 @@ export default function ContactPage() {
           <div className="bg-[var(--ca-yellow-soft)] p-5 shadow-[3px_5px_16px_rgba(17,18,18,0.16)]">
             {!submitted ? (
               <form noValidate onSubmit={handleSubmit}>
-                <p className="ca-mono text-sm font-bold uppercase tracking-widest text-[var(--ca-ink)]">
+                <p className="ca-mono text-xs font-bold uppercase tracking-widest text-[var(--ca-ink)] sm:text-sm">
                   {PORTFOLIO_DATA.contact.description}
                 </p>
 
@@ -164,20 +213,22 @@ export default function ContactPage() {
                     <div className="mt-3 flex items-center gap-3">
                       <button
                         type="button"
+                        disabled={loading}
                         onClick={() => {
                           setError("");
                           setStep(1);
                         }}
                         aria-label="Back to your note"
-                        className="ca-mono cursor-pointer px-2 py-2 text-sm font-bold text-[var(--ca-ink)]/70 transition-colors hover:text-[var(--ca-ink)]"
+                        className="ca-mono cursor-pointer px-2 py-2 text-sm font-bold text-[var(--ca-ink)]/70 transition-colors hover:text-[var(--ca-ink)] disabled:opacity-50"
                       >
                         ←
                       </button>
                       <button
                         type="submit"
+                        disabled={loading}
                         className="ca-mono inline-flex cursor-pointer bg-[var(--ca-ink)] px-4 py-2 text-sm font-bold uppercase tracking-widest text-white transition-colors hover:bg-[var(--ca-blue)] hover:text-[var(--ca-ink)] disabled:cursor-not-allowed disabled:opacity-60"
                       >
-                        Send (2/2)
+                        {loading ? "Sending..." : "Send (2/2)"}
                       </button>
                     </div>
                   </div>
@@ -193,6 +244,8 @@ export default function ContactPage() {
                   tabIndex={-1}
                   autoComplete="off"
                   aria-hidden="true"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
                   className="absolute left-[-9999px] h-0 w-0 opacity-0"
                   name="website"
                 />

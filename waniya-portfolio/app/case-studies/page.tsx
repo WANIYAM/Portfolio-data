@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { Reveal, SplitChars } from "@/components/Reveal";
 import ContactSection from "@/components/ContactSection";
+
+export const metadata: Metadata = {
+  title: "Case Studies · Waniya Mustafa",
+};
 
 export default function CaseStudiesPage() {
   return (
@@ -13,7 +18,7 @@ export default function CaseStudiesPage() {
             {PORTFOLIO_DATA.case_studies.label}
           </p>
           <span className="mt-3 inline-block">
-            <span className="ca-display inline-block text-7xl leading-[0.92] tracking-tight text-[var(--ca-ink)] sm:text-9xl xl:text-[12rem]">
+            <span className="ca-display inline-block max-w-full text-[clamp(3rem,15vw,12rem)] leading-[0.92] tracking-tight text-[var(--ca-ink)] sm:text-9xl xl:text-[12rem]">
               <SplitChars text={PORTFOLIO_DATA.case_studies.title} translateY="0.5em" />
             </span>
           </span>
@@ -28,8 +33,8 @@ export default function CaseStudiesPage() {
             >
               <Link className="group block" href={`/case-studies/${item.slug}`}>
                 <div className="flex">
-                  <span className="ca-mono inline-flex items-center gap-3.5 bg-[var(--ca-chrome)] py-6 pl-9 pr-28 text-base font-bold uppercase tracking-[0.2em] text-[var(--ca-ink)] transition-colors duration-700 ease-in-out [clip-path:polygon(0_0,calc(100%-76px)_0,100%_100%,0_100%)] group-hover:bg-[var(--ca-ink)] group-hover:text-white">
-                    <span className="h-3.5 w-3.5 rounded-full bg-[var(--ca-ink)] transition-colors duration-700 ease-in-out group-hover:bg-white" />
+                  <span className="ca-mono inline-flex items-center gap-2.5 bg-[var(--ca-chrome)] py-3 pl-4 pr-11 text-xs font-bold uppercase tracking-[0.18em] text-[var(--ca-ink)] transition-colors duration-700 ease-in-out [clip-path:polygon(0_0,calc(100%-36px)_0,100%_100%,0_100%)] group-hover:bg-[var(--ca-ink)] group-hover:text-white sm:gap-3.5 sm:py-6 sm:pl-9 sm:pr-28 sm:text-base sm:tracking-[0.2em] sm:[clip-path:polygon(0_0,calc(100%-76px)_0,100%_100%,0_100%)]">
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--ca-ink)] transition-colors duration-700 ease-in-out group-hover:bg-white sm:h-3.5 sm:w-3.5" />
                   </span>
                 </div>
 

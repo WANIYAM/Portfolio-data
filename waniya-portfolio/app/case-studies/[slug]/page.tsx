@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,6 +20,19 @@ const STICKER_COLORS = [
 ];
 
 const STICKER_ROTATIONS = ["-rotate-2", "rotate-2", "rotate-1", "-rotate-1"];
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const item = PORTFOLIO_DATA.case_studies.items.find((p) => p.slug === slug);
+  return {
+    title: item ? `${item.title} · Waniya Mustafa` : "Case Study · Waniya Mustafa",
+    description: item?.description,
+  };
+}
 
 export function generateStaticParams() {
   return PORTFOLIO_DATA.case_studies.items.map((item) => ({ slug: item.slug }));
@@ -83,7 +97,7 @@ export default async function CaseStudyDetailPage({
               <span className="h-3.5 w-3.5 rounded-full bg-[var(--ca-ink)]" />
             </span>
 
-            <h1 className="ca-display mt-4 uppercase leading-[0.92] tracking-tight text-[var(--ca-ink)] [font-size:clamp(3.5rem,9vw,11rem)]">
+            <h1 className="ca-display mt-4 max-w-full break-words uppercase leading-[0.92] tracking-tight text-[var(--ca-ink)] [font-size:clamp(2.75rem,9vw,11rem)]">
               {item.title}
             </h1>
 
@@ -285,8 +299,8 @@ export default async function CaseStudyDetailPage({
               >
                 <Link className="group block" href={`/case-studies/${o.slug}`}>
                   <div className="flex">
-                    <span className="ca-mono inline-flex items-center gap-3.5 bg-[var(--ca-chrome)] py-6 pl-9 pr-28 text-base font-bold uppercase tracking-[0.2em] text-[var(--ca-ink)] transition-colors duration-700 ease-in-out [clip-path:polygon(0_0,calc(100%-76px)_0,100%_100%,0_100%)] group-hover:bg-[var(--ca-ink)] group-hover:text-white">
-                      <span className="h-3.5 w-3.5 rounded-full bg-[var(--ca-ink)] transition-colors duration-700 ease-in-out group-hover:bg-white" />
+                    <span className="ca-mono inline-flex items-center gap-2.5 bg-[var(--ca-chrome)] py-3 pl-4 pr-11 text-xs font-bold uppercase tracking-[0.18em] text-[var(--ca-ink)] transition-colors duration-700 ease-in-out [clip-path:polygon(0_0,calc(100%-36px)_0,100%_100%,0_100%)] group-hover:bg-[var(--ca-ink)] group-hover:text-white sm:gap-3.5 sm:py-6 sm:pl-9 sm:pr-28 sm:text-base sm:tracking-[0.2em] sm:[clip-path:polygon(0_0,calc(100%-76px)_0,100%_100%,0_100%)]">
+                      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--ca-ink)] transition-colors duration-700 ease-in-out group-hover:bg-white sm:h-3.5 sm:w-3.5" />
                     </span>
                   </div>
 

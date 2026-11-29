@@ -23,7 +23,7 @@ export default function Footer() {
       <div className="px-4 pb-10 pt-6 sm:px-8 lg:px-20">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <div>
-            <p className="ca-display text-6xl uppercase leading-none tracking-tight text-[var(--ca-ink)] sm:text-8xl">
+            <p className="ca-display max-w-full break-words text-[clamp(2.75rem,10vw,6rem)] uppercase leading-none tracking-tight text-[var(--ca-ink)] sm:text-8xl">
               {PORTFOLIO_DATA.name}
             </p>
             <p className="ca-mono mt-4 inline-flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.2em] text-[var(--ca-ink)]">

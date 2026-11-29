@@ -1,5 +1,6 @@
 export interface CaseStudy {
   slug: string;
+  featured?: boolean;
   num: string;
   tabOffset: string;
   tabShape: "first" | "middle";
@@ -7,6 +8,7 @@ export interface CaseStudy {
   description: string;
   tags: string[];
   color: string;
+  darkText?: boolean;
   heroImage: string;
   facts: { label: string; value: string }[];
   story: {
@@ -135,6 +137,7 @@ export const PORTFOLIO_DATA = {
     items: [
       {
         slug: "project-1",
+        featured: true,
         num: "01",
         tabOffset: "0",
         tabShape: "first",
@@ -142,7 +145,8 @@ export const PORTFOLIO_DATA = {
         description:
           "Built a machine learning system that ingests 26,564 Steam games and predicts player reception, market reach, and pricing impact using four XGBoost models deployed in an interactive application.",
         tags: ["Machine Learning", "Predictive Analytics", "Python"],
-        color: "var(--ca-blue)",
+        color: "#A34BE8",
+        darkText: false,
         heroImage:
           "https://rblvogtumbtkkhpnanan.supabase.co/storage/v1/object/public/portfolio-media/721512ee-58e3-4de0-9a1f-4c828f44cc22/f381cfe3-0b2a-460b-97af-e83569efb19e/case_studies/657dc01c-2b6a-4bae-9b19-0b1a0628c7c6.webp",
         facts: [
@@ -183,6 +187,7 @@ export const PORTFOLIO_DATA = {
       },
       {
         slug: "project-2",
+        featured: true,
         num: "02",
         tabOffset: "min(calc(21% - 72px), calc(100% - 340px))",
         tabShape: "middle",
@@ -190,7 +195,8 @@ export const PORTFOLIO_DATA = {
         description:
           "An interactive Power BI dashboard that turns connected sales, customer, and returns data into clear answers on growth, profit, and segment performance, built on a relational data model with DAX measures.",
         tags: ["Power BI", "DAX", "Data Modeling"],
-        color: "var(--ca-ink)",
+        color: "#FF9638",
+        darkText: false,
         heroImage:
           "https://rblvogtumbtkkhpnanan.supabase.co/storage/v1/object/public/portfolio-media/721512ee-58e3-4de0-9a1f-4c828f44cc22/f381cfe3-0b2a-460b-97af-e83569efb19e/case_studies/9e8c09ca-4e16-46fe-a1a0-c901bf0e78a7.webp",
         facts: [
@@ -229,6 +235,7 @@ export const PORTFOLIO_DATA = {
       },
       {
         slug: "project-3",
+        featured: true,
         num: "03",
         tabOffset: "min(calc(42% - 72px), calc(100% - 340px))",
         tabShape: "middle",
@@ -236,7 +243,8 @@ export const PORTFOLIO_DATA = {
         description:
           "A 6-page Power BI report for GrowthEdge Digital that tracks ad spend, revenue, ROAS, leads, and budget across platforms, campaigns, and audiences, showing which channels pay off and where budget is being underused.",
         tags: ["Power BI", "Marketing Analytics", "DAX"],
-        color: "var(--ca-blue)",
+        color: "#E94B53",
+        darkText: false,
         heroImage:
           "https://rblvogtumbtkkhpnanan.supabase.co/storage/v1/object/public/portfolio-media/721512ee-58e3-4de0-9a1f-4c828f44cc22/f381cfe3-0b2a-460b-97af-e83569efb19e/case_studies/ce9d9b7c-cb11-4037-8620-f9149fd078e9.webp",
         facts: [
@@ -276,6 +284,7 @@ export const PORTFOLIO_DATA = {
       },
       {
         slug: "project-4",
+        featured: true,
         num: "04",
         tabOffset: "min(calc(63% - 72px), calc(100% - 340px))",
         tabShape: "middle",
@@ -283,7 +292,8 @@ export const PORTFOLIO_DATA = {
         description:
           "A Streamlit app on 805,549 cleaned Online Retail II transactions where every page runs on a trained ML model. Six models cover segmentation, churn (0.811 ROC-AUC), lifetime value, forecasting (17.4% MAPE), recommendations, and anomalies, plus an action engine that ranks outreach.",
         tags: ["Python", "Machine Learning", "Streamlit"],
-        color: "var(--ca-blue)",
+        color: "#28BFC8",
+        darkText: false,
         heroImage:
           "https://rblvogtumbtkkhpnanan.supabase.co/storage/v1/object/public/portfolio-media/721512ee-58e3-4de0-9a1f-4c828f44cc22/f381cfe3-0b2a-460b-97af-e83569efb19e/case_studies/0d53765e-050b-42d9-aabf-dbd790fcd441.webp",
         facts: [{ label: "Role", value: "Data Scientist / App Developer" }],

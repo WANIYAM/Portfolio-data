@@ -1,7 +1,4 @@
 @import "tailwindcss";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 :root {
   --ca-surface: #fbf8f3;
@@ -14,7 +11,7 @@
   --ca-orange: #ff6b2b;
   --ca-mint: #9cf0c4;
   --ca-blue: #2e6bff;
-  --ca-green: #22c55e;
+  --ca-green: #18a558;
   --ca-cyan: #7be8e1;
   --ca-pink-soft: #fbcfe8;
   --ca-purple: #d8c8ff;
@@ -49,16 +46,6 @@ svg {
 ::selection {
   background: var(--ca-yellow);
   color: var(--ca-ink);
-}
-
-.project-tab-offset {
-  margin-left: 0;
-}
-
-@media (min-width: 1024px) {
-  .project-tab-offset {
-    margin-left: var(--project-tab-offset);
-  }
 }
 
 .ca-display {
@@ -101,7 +88,7 @@ svg {
 }
 
 .ca-spin-slow {
-  animation: caSpinSlow 14s linear infinite;
+  animation: caSpinSlow 12s linear infinite;
 }
 
 @keyframes caBlink {
@@ -154,77 +141,6 @@ svg {
 
 .ca-emoji-b {
   animation: caEmojiSwapB 3.2s ease-in-out infinite;
-}
-
-@keyframes splashChar {
-  0% {
-    opacity: 0;
-    transform: translateY(0.35em) scale(0.85);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes splashB1 {
-  0% {
-    opacity: 0;
-    transform: scale(0.85) translateY(8px);
-  }
-  8%, 40% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-  48%, 100% {
-    opacity: 0;
-    transform: scale(0.9) translateY(-10px);
-  }
-}
-
-@keyframes splashB2 {
-  0%, 44% {
-    opacity: 0;
-    transform: scale(0.85) translateY(8px);
-  }
-  52%, 88% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.95) translateY(-8px);
-  }
-}
-
-@keyframes splashOverlayFade {
-  0%, 84% {
-    opacity: 1;
-    visibility: visible;
-  }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-.ca-splash {
-  animation: splashOverlayFade 2.35s ease forwards;
-}
-
-.ca-splash-b1 {
-  opacity: 0;
-  animation: splashB1 2.2s ease forwards;
-}
-
-.ca-splash-b2 {
-  opacity: 0;
-  animation: splashB2 2.2s ease forwards;
-}
-
-.ca-splash-char {
-  opacity: 0;
-  animation: splashChar 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .ca-lined {
