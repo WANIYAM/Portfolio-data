@@ -246,24 +246,48 @@ export default function HomePage() {
             </span>
           </h1>
 
-          <Link
-            href="/contact"
-            className="group/cta ca-mono relative mt-8 inline-flex items-center gap-3 border-2 border-[var(--ca-ink)] bg-[var(--ca-ink)] py-2 pl-2 pr-5 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:bg-transparent hover:text-[var(--ca-ink)] sm:mt-9 sm:py-2.5 sm:pl-2.5 sm:pr-6 sm:text-sm"
-          >
-            <span className="flex h-8 w-8 items-center justify-center bg-[var(--ca-blue)] text-[var(--ca-ink)] transition-colors duration-200 group-hover/cta:bg-[var(--ca-magenta)] group-hover/cta:text-[var(--ca-blue)] sm:h-9 sm:w-9">
+          {/* Action Row: Contact + Download CV */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:mt-9">
+            <Link
+              href="/contact"
+              className="group/cta ca-mono relative inline-flex items-center gap-3 border-2 border-[var(--ca-ink)] bg-[var(--ca-ink)] py-2 pl-2 pr-5 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:bg-transparent hover:text-[var(--ca-ink)] sm:py-2.5 sm:pl-2.5 sm:pr-6 sm:text-sm"
+            >
+              <span className="flex h-8 w-8 items-center justify-center bg-[var(--ca-blue)] text-[var(--ca-ink)] transition-colors duration-200 group-hover/cta:bg-[var(--ca-magenta)] group-hover/cta:text-[var(--ca-blue)] sm:h-9 sm:w-9">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  className="h-4 w-4"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </span>
+              {PORTFOLIO_DATA.hero.ctaPrimary}
+            </Link>
+
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ca-mono inline-flex items-center gap-2.5 border-2 border-[var(--ca-ink)] bg-[var(--ca-yellow)] px-5 py-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--ca-ink)] shadow-[4px_4px_0_var(--ca-ink)] transition-transform duration-200 hover:-translate-y-0.5 sm:text-sm"
+            >
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.4"
+                strokeWidth="2.2"
                 className="h-4 w-4"
                 aria-hidden="true"
               >
-                <path d="M7 17 17 7M9 7h8v8" />
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-            </span>
-            {PORTFOLIO_DATA.hero.ctaPrimary}
-          </Link>
+              Download CV
+            </a>
+          </div>
         </div>
       </section>
 

@@ -9,6 +9,8 @@ export interface CaseStudy {
   tags: string[];
   color: string;
   darkText?: boolean;
+  demoUrl?: string;
+  repoUrl?: string;
   heroImage: string;
   facts: { label: string; value: string }[];
   story: {
@@ -147,6 +149,8 @@ export const PORTFOLIO_DATA = {
         tags: ["Machine Learning", "Predictive Analytics", "Python"],
         color: "#A34BE8",
         darkText: false,
+        demoUrl: "https://steamreceptionpredictor.streamlit.app/",
+        repoUrl: "https://github.com/WANIYAM/steam_reception_predictor.git",
         heroImage:
           "https://rblvogtumbtkkhpnanan.supabase.co/storage/v1/object/public/portfolio-media/721512ee-58e3-4de0-9a1f-4c828f44cc22/f381cfe3-0b2a-460b-97af-e83569efb19e/case_studies/657dc01c-2b6a-4bae-9b19-0b1a0628c7c6.webp",
         facts: [
@@ -197,6 +201,8 @@ export const PORTFOLIO_DATA = {
         tags: ["Power BI", "DAX", "Data Modeling"],
         color: "#FF9638",
         darkText: false,
+        demoUrl: "https://example.com/project-2-demo",
+        repoUrl: "https://example.com/project-2-repo",
         heroImage:
           "https://rblvogtumbtkkhpnanan.supabase.co/storage/v1/object/public/portfolio-media/721512ee-58e3-4de0-9a1f-4c828f44cc22/f381cfe3-0b2a-460b-97af-e83569efb19e/case_studies/9e8c09ca-4e16-46fe-a1a0-c901bf0e78a7.webp",
         facts: [
@@ -245,6 +251,8 @@ export const PORTFOLIO_DATA = {
         tags: ["Power BI", "Marketing Analytics", "DAX"],
         color: "#E94B53",
         darkText: false,
+        demoUrl: "https://example.com/project-3-demo",
+        repoUrl: "https://example.com/project-3-repo",
         heroImage:
           "https://rblvogtumbtkkhpnanan.supabase.co/storage/v1/object/public/portfolio-media/721512ee-58e3-4de0-9a1f-4c828f44cc22/f381cfe3-0b2a-460b-97af-e83569efb19e/case_studies/ce9d9b7c-cb11-4037-8620-f9149fd078e9.webp",
         facts: [
@@ -294,6 +302,8 @@ export const PORTFOLIO_DATA = {
         tags: ["Python", "Machine Learning", "Streamlit"],
         color: "#28BFC8",
         darkText: false,
+        demoUrl: "https://onlineretailsalesdataanalysis.streamlit.app/",
+        repoUrl: "https://github.com/WANIYAM/online_retail_sales_data_analysis.git",
         heroImage:
           "https://rblvogtumbtkkhpnanan.supabase.co/storage/v1/object/public/portfolio-media/721512ee-58e3-4de0-9a1f-4c828f44cc22/f381cfe3-0b2a-460b-97af-e83569efb19e/case_studies/0d53765e-050b-42d9-aabf-dbd790fcd441.webp",
         facts: [{ label: "Role", value: "Data Scientist / App Developer" }],

@@ -96,6 +96,31 @@ export default function Header() {
 
         <div className="flex items-center gap-2 py-2">
           <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Download Resume / CV"
+            aria-label="Download Resume / CV"
+            className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white text-[var(--ca-ink)] shadow-[1.5px_1.5px_0_rgba(25,21,16,0.25)] transition-transform duration-200 hover:-translate-y-0.5"
+            style={{ backgroundColor: "var(--ca-mint)" }}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              className="h-4 w-4"
+              aria-hidden="true"
+            >
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+          </a>
+
+          <a
             href={PORTFOLIO_DATA.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
