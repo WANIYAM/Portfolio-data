@@ -25,6 +25,7 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://waniya-portfolio.vercel.app"),
   title: "Waniya Mustafa – Data Analyst Portfolio",
   description: "Data analytics, business intelligence, and machine learning portfolio.",
 };

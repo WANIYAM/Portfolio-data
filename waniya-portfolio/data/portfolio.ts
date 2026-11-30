@@ -201,7 +201,7 @@ export const PORTFOLIO_DATA = {
         tags: ["Power BI", "DAX", "Data Modeling"],
         color: "#FF9638",
         darkText: false,
-        demoUrl: "https://example.com/project-2-demo",
+        demoUrl: "https://app.powerbi.com/view?r=eyJrIjoiNzJiZjkyNmQtMmZkOS00MTRiLTkwZTAtYTc2YmRlMzEwNDcyIiwidCI6IjJiNWJiNzkyLTA3NDEtNDhiYy1hZDc2LWViYzJiNGViODIzYyIsImMiOjl9",
         repoUrl: "https://example.com/project-2-repo",
         heroImage:
           "https://rblvogtumbtkkhpnanan.supabase.co/storage/v1/object/public/portfolio-media/721512ee-58e3-4de0-9a1f-4c828f44cc22/f381cfe3-0b2a-460b-97af-e83569efb19e/case_studies/9e8c09ca-4e16-46fe-a1a0-c901bf0e78a7.webp",
@@ -251,7 +251,7 @@ export const PORTFOLIO_DATA = {
         tags: ["Power BI", "Marketing Analytics", "DAX"],
         color: "#E94B53",
         darkText: false,
-        demoUrl: "https://example.com/project-3-demo",
+        demoUrl: "https://app.powerbi.com/view?r=eyJrIjoiZTNjZDFhZTktMWZkZS00OTYyLTg1NzAtZGNiNjJmMzRkYTE3IiwidCI6IjJiNWJiNzkyLTA3NDEtNDhiYy1hZDc2LWViYzJiNGViODIzYyIsImMiOjl9",
         repoUrl: "https://example.com/project-3-repo",
         heroImage:
           "https://rblvogtumbtkkhpnanan.supabase.co/storage/v1/object/public/portfolio-media/721512ee-58e3-4de0-9a1f-4c828f44cc22/f381cfe3-0b2a-460b-97af-e83569efb19e/case_studies/ce9d9b7c-cb11-4037-8620-f9149fd078e9.webp",
