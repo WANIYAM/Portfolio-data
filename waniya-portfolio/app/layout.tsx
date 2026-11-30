@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/react";
 import { Inter, Handjet, Just_Me_Again_Down_Here, DM_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main className="flex flex-1 flex-col">{children}</main>
           <Footer />
         </div>
+        <Analytics />
       </body>
     </html>
   );
